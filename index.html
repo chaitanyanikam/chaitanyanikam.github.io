@@ -72,9 +72,10 @@ html{scroll-behavior:smooth}
 .print{grid-area:1/1;background:#fffefa;padding:12px 12px 0;border-radius:3px;box-shadow:0 1px 0 #fff inset,0 16px 36px #12382f47;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .print b{font:600 30px/1 Caveat,"Segoe Print",cursive;color:#17302a}
 .cap{display:flex;align-items:center;justify-content:space-between;gap:6px;width:0;min-width:100%;padding:11px 3px 14px;white-space:nowrap}.cap small{line-height:1.2;text-align:right}.cap time{display:block}
-@media(max-width:899px){.cap{justify-content:center}.cap small{display:none}}
+@media(max-width:899px),(max-height:790px){.cap{justify-content:center}.cap small{display:none}}
+@media(max-height:720px){#card .back b{font-size:25px}#card .back{padding:10px}}
 .print small{font-size:14px;font-weight:550;color:#5c706a;font-variant-numeric:tabular-nums}
-.back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+.back{width:0;min-width:100%;transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
 .back b{font-size:36px;line-height:1.15}
 .hero img{display:block;height:min(320px,40vw,calc(100vh - var(--sc,240px) - 225px));width:auto;aspect-ratio:4/5;object-fit:cover}
 .say{font-size:clamp(21px,2.3vw,29px);font-weight:600;line-height:1.2;margin-top:16px;text-wrap:balance}
