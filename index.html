@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312382f'/%3E%3Cpath d='M9 27V8l9-3v22zM20 27V13h5v14z' fill='%23fff'/%3E%3Cpath d='M12 11h3M12 15h3M12 19h3' stroke='%23ffd02b' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Caveat:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--pine:#12382f;--ink:#14211c;--yellow:#ffd02b;--accent:#1f7566;--jade:#e6efeb;--line:#c9d6d1;--white:#fff}
 *{box-sizing:border-box;min-width:0}
@@ -65,9 +65,18 @@ html{scroll-behavior:smooth}
 @media(min-width:900px){.hero .intro{max-width:45vw}}
 .hero h1{font-size:clamp(38px,min(7.4vw,12.6vh),108px);font-weight:720;line-height:.94;letter-spacing:-.035em;color:var(--pine);transition:color .5s}
 .hero .id{align-self:end}.hero h1 span{display:block}
-.hero figure{margin:0;grid-column:2;grid-row:1/3;align-self:end;background:var(--pine);padding:7px 7px 0;border-radius:8px;box-shadow:0 14px 34px #12382f40}
-.hero img{display:block;height:min(330px,40vw,calc(100vh - var(--sc,240px) - 205px));width:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;border-radius:4px}
-.hero figcaption{display:flex;justify-content:space-between;gap:10px;color:#fff;font-weight:600;font-size:16px;line-height:1;padding:11px 6px 10px;font-variant-numeric:tabular-nums}
+.hero figure{margin:0;grid-column:2;grid-row:1/3;align-self:end;position:relative;transform:rotate(2.4deg);margin-bottom:10px;perspective:1300px}
+.hero figure::before{content:"";position:absolute;z-index:2;left:50%;top:-15px;width:34%;height:30px;margin-left:-17%;transform:rotate(-3.5deg);background:#ffd95fcc;box-shadow:0 1px 3px #12382f26;clip-path:polygon(0 0,2% 12%,0 25%,2% 38%,0 50%,2% 63%,0 75%,2% 88%,0 100%,100% 100%,98% 88%,100% 75%,98% 63%,100% 50%,98% 38%,100% 25%,98% 12%,100% 0);pointer-events:none}
+#card{display:grid;border:0;padding:0;background:none;color:var(--ink);font:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
+#card[aria-pressed=true]{transform:rotateY(180deg)}
+.print{grid-area:1/1;background:#fffefa;padding:12px 12px 0;border-radius:3px;box-shadow:0 1px 0 #fff inset,0 16px 36px #12382f47;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.print b{font:600 30px/1 Caveat,"Segoe Print",cursive;color:#17302a}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:6px;width:0;min-width:100%;padding:11px 3px 14px;white-space:nowrap}.cap small{line-height:1.2;text-align:right}.cap time{display:block}
+@media(max-width:899px){.cap{justify-content:center}.cap small{display:none}}
+.print small{font-size:14px;font-weight:550;color:#5c706a;font-variant-numeric:tabular-nums}
+.back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+.back b{font-size:36px;line-height:1.15}
+.hero img{display:block;height:min(320px,40vw,calc(100vh - var(--sc,240px) - 225px));width:auto;aspect-ratio:4/5;object-fit:cover}
 .say{font-size:clamp(21px,2.3vw,29px);font-weight:600;line-height:1.2;margin-top:16px;text-wrap:balance}
 .role{font-size:17px;margin-top:6px;font-weight:500}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -87,7 +96,7 @@ html{scroll-behavior:smooth}
 .ride .years{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;background:#fff;border-radius:10px;padding:4px;box-shadow:0 6px 20px #12382f33;max-width:calc(100% - 24px)}
 .years button{border:0;background:none;color:var(--ink);font:600 16px/1 "Anek Latin",sans-serif;min-height:44px;padding:0 clamp(9px,2.6vw,17px);border-radius:4px;cursor:pointer;white-space:nowrap}
 .years button[aria-current]{background:var(--pine);color:#fff}
-@media(max-width:600px){.stop{font-size:15.5px}.job header{padding:10px 16px 8px}.job ul{padding:10px 14px 12px 32px;gap:5px;line-height:1.32}.hero figure{grid-row:1;padding:4px 4px 0}.hero img{height:min(138px,20vh)}.hero figcaption{font-size:13px;padding:7px 3px 6px;gap:4px}.hero .id{align-self:end}.hero .intro{grid-column:1/3}.hero h1{font-size:clamp(38px,11.6vw,50px)}.hero .say{font-size:clamp(17px,5.1vw,21px);margin-top:12px}.hero .cta{gap:8px;margin-top:12px}.hero .btn{padding:6px clamp(9px,3.2vw,16px);font-size:clamp(15px,4.1vw,17px)}.role{font-size:16px}.btn{padding:6px 16px}}
+@media(max-width:600px){.stop{font-size:15.5px}.job header{padding:10px 16px 8px}.job ul{padding:10px 14px 12px 32px;gap:5px;line-height:1.32}.hero figure{grid-row:1;margin:14px 2px 4px 0}.print{padding:6px 6px 0}.cap{padding:5px 1px 7px;justify-content:center}.cap small{display:none}.print b{font-size:clamp(14px,4.3vw,17px)}.back b{font-size:17px}.back{padding:8px;gap:8px}.back small{font-size:12px}.hero figure::before{height:20px;top:-10px}.hero img{height:min(138px,20vh)}.hero .id{align-self:end}.hero .intro{grid-column:1/3}.hero h1{font-size:clamp(38px,11.6vw,50px)}.hero .say{font-size:clamp(17px,5.1vw,21px);margin-top:12px}.hero .cta{gap:8px;margin-top:12px}.hero .btn{padding:6px clamp(9px,3.2vw,16px);font-size:clamp(15px,4.1vw,17px)}.role{font-size:16px}.btn{padding:6px 16px}}
   .tools{position:absolute;z-index:3;top:76px;right:max(5vw,18px);display:flex;gap:8px}
 .tools button{min-height:44px;padding:4px 14px;border:0;border-radius:8px;box-shadow:0 3px 12px #12382f2e;background:#fff;color:var(--ink);font:600 16px/1 "Anek Latin",sans-serif;cursor:pointer;transition:transform .15s}
 .tools button:hover{background:var(--yellow)}
@@ -98,12 +107,12 @@ html:not(.calm) #motion{display:none}
 #bub.on{opacity:1;transform:translate(-50%,-100%)}
 #bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid #0000;border-top-color:var(--ink);border-bottom:0}
 .hint{position:absolute;right:max(5vw,18px);bottom:22px;color:#fff;font-weight:600}
-@media(max-width:1000px){.hint{display:none}}
+@media(max-width:1180px){.hint{display:none}}
 .hint{transition:opacity .3s}.moved .hint{opacity:0}
 .say,.role{transition:color .5s}.dusk .say,.dusk .role,.dusk .hero h1{color:#fff}
-@media(max-height:680px) and (max-width:600px){.hero img{height:112px}.hero .role{line-height:1.35}}
+@media(max-height:680px) and (max-width:600px){.hero img{height:104px}.print b{font-size:15px}.hero .role{line-height:1.35}}
 @media(max-height:620px) and (min-width:900px){.ride .tools{top:auto;bottom:18px;right:auto;left:max(5vw,18px)}.tools button{padding:4px 11px}}
-@media(max-height:620px){.hero h1{font-size:46px}.hero h1 span{display:inline}.ride .say{margin-top:9px}.ride .role{margin-top:2px}.ride .cta{margin-top:10px}.ride .hero img{height:calc(100vh - var(--sc,240px) - 150px)}}
+@media(max-height:620px){.hero h1{font-size:46px}.hero h1 span{display:inline}.ride .say{margin-top:9px}.ride .role{margin-top:2px}.ride .cta{margin-top:10px}.ride .hero img{height:calc(100vh - var(--sc,240px) - 176px)}.cap{padding:7px 0 9px;justify-content:center}.print b{font-size:24px}.cap small{display:none}.back b{font-size:27px}}
 @media(max-height:760px){.ride .stop{font-size:15.5px}.ride .job ul{gap:4px;line-height:1.3;padding-block:9px 10px}.ride .job header{padding-block:8px 6px}.ride .say{margin-top:12px}}
 </style>
 <main id="top">
@@ -113,7 +122,7 @@ html:not(.calm) #motion{display:none}
   <div class="stops">
    <div class="stop hero">
     <div class="id"><h1>Chaitanya <span>Nikam</span></h1></div>
-    <figure><img src="photo.jpg" width="720" height="900" alt="Chaitanya Nikam, smiling, in a grey blazer and white shirt"><figcaption><span>Pune</span><time id="ist"></time></figcaption></figure>
+    <figure><button type="button" id="card" aria-pressed="false" aria-label="Photo of Chaitanya. Turn it over"><span class="print front"><img src="photo.jpg" width="800" height="1000" alt="Chaitanya Nikam, smiling, in a grey blazer and white shirt"><span class="cap"><b>hi, I’m Chaitanya</b><small>Pune <time id="ist"></time></small></span></span><span class="print back" aria-hidden="true"><b>Backend by day.<br>Travel and music<br>after hours.</b><small>Chaitanya, Pune</small></span></button></figure>
     <div class="intro"><p class="say">I modernize the systems that move money.</p>
     <p class="role">Technical lead and senior backend developer. 8+ years in banking and insurance.</p>
     <div class="cta"><button class="btn" type="button" id="go">Take the lift</button><button class="btn alt" id="shortBtn" type="button">One-minute version</button></div></div>
@@ -129,7 +138,7 @@ html:not(.calm) #motion{display:none}
   </div>
   <div class="tools"><button class="ridebtn" type="button" id="play">Play tour</button><button type="button" id="horn">Bell</button><button type="button" id="night" aria-pressed="false">Night</button><button type="button" id="motion">Turn motion on</button></div>
   <div id="bub" role="status"></div>
-  <p class="hint">Tap the lift, a wall screen, the clock or the sky</p>
+  <p class="hint">Tap the photo, the lift, a wall screen or the sky</p>
   <div class="years" role="group" aria-label="Jump to a stop"><button data-stop="0">Lobby</button><button data-stop="1">2018</button><button data-stop="2">2021</button><button data-stop="3">2025</button><button data-stop="4">Now</button></div>
  </div>
 </section>
@@ -522,6 +531,7 @@ const last=$('#last');if(!still)last.classList.add('away');const ioLast=new Inte
 last.addEventListener('click',()=>{bell();confetti(last)});
 
 /* ---------- small things ---------- */
+$('#card').onclick=e=>{const b=e.currentTarget,o=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',o);b.querySelector('.back').setAttribute('aria-hidden',!o);b.querySelector('.front').setAttribute('aria-hidden',o)};
 const ist=()=>{$('#ist').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'})};ist();setInterval(ist,10000);
 $('.hero img').addEventListener('load',()=>draw(0));
 const dl=$('#short');$('#shortBtn').onclick=()=>dl.showModal();$('#shortX').onclick=$('#shortGo').onclick=()=>dl.close();dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
